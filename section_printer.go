@@ -1,12 +1,9 @@
 package pterm
 
 import (
-	"fmt"
 	"io"
-	"strings"
 )
 
-// DefaultSection is the default section printer.
 var DefaultSection = SectionPrinter{
 	Style:           &ThemeDefault.SectionStyle,
 	Level:           1,
@@ -15,8 +12,6 @@ var DefaultSection = SectionPrinter{
 	IndentCharacter: "»",
 }
 
-// SectionPrinter prints a new section title.
-// It can be used to structure longer text, or different chapters of your program.
 type SectionPrinter struct {
 	Style           *Style
 	Level           int
@@ -26,144 +21,64 @@ type SectionPrinter struct {
 	Writer          io.Writer
 }
 
-// WithStyle returns a new SectionPrinter with a specific style.
 func (p SectionPrinter) WithStyle(style *Style) *SectionPrinter {
-	p.Style = style
-	return &p
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// WithLevel returns a new SectionPrinter with a specific level.
-func (p SectionPrinter) WithLevel(level int) *SectionPrinter {
-	p.Level = level
-	return &p
-}
+func (p SectionPrinter) WithLevel(level int) *SectionPrinter { _ = "STUB: not implemented"; return nil }
 
-// WithIndentCharacter returns a new SectionPrinter with a specific IndentCharacter.
 func (p SectionPrinter) WithIndentCharacter(char string) *SectionPrinter {
-	p.IndentCharacter = char
-	return &p
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// WithTopPadding returns a new SectionPrinter with a specific top padding.
 func (p SectionPrinter) WithTopPadding(padding int) *SectionPrinter {
-	p.TopPadding = padding
-	return &p
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// WithBottomPadding returns a new SectionPrinter with a specific top padding.
 func (p SectionPrinter) WithBottomPadding(padding int) *SectionPrinter {
-	p.BottomPadding = padding
-	return &p
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// WithWriter sets the custom Writer.
 func (p SectionPrinter) WithWriter(writer io.Writer) *SectionPrinter {
-	p.Writer = writer
-	return &p
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// Sprint formats using the default formats for its operands and returns the resulting string.
-// Spaces are added between operands when neither is a string.
-func (p SectionPrinter) Sprint(a ...any) string {
-	if p.Style == nil {
-		p.Style = NewStyle()
-	}
+func (p SectionPrinter) Sprint(a ...any) string { _ = "STUB: not implemented"; return "" }
 
-	var ret strings.Builder
+func (p SectionPrinter) Sprintln(a ...any) string { _ = "STUB: not implemented"; return "" }
 
-	for i := 0; i < p.TopPadding; i++ {
-		ret.WriteByte('\n')
-	}
-
-	if p.Level > 0 {
-		ret.WriteString(p.Style.Sprint(strings.Repeat(p.IndentCharacter, p.Level)))
-		ret.WriteByte(' ')
-	}
-
-	ret.WriteString(p.Style.Sprint(a...))
-
-	for i := 0; i < p.BottomPadding; i++ {
-		ret.WriteByte('\n')
-	}
-
-	return ret.String()
-}
-
-// Sprintln formats using the default formats for its operands and returns the resulting string.
-// Spaces are always added between operands and a newline is appended.
-func (p SectionPrinter) Sprintln(a ...any) string {
-	str := fmt.Sprintln(a...)
-	return Sprint(p.Sprint(str))
-}
-
-// Sprintf formats according to a format specifier and returns the resulting string.
 func (p SectionPrinter) Sprintf(format string, a ...any) string {
-	return p.Sprint(Sprintf(format, a...))
+	_ = "STUB: not implemented"
+	return ""
 }
 
-// Sprintfln formats according to a format specifier and returns the resulting string.
-// Spaces are always added between operands and a newline is appended.
 func (p SectionPrinter) Sprintfln(format string, a ...any) string {
-	return p.Sprintf(format, a...) + "\n"
+	_ = "STUB: not implemented"
+	return ""
 }
 
-// Print formats using the default formats for its operands and writes to standard output.
-// Spaces are added between operands when neither is a string.
-// It returns the number of bytes written and any write error encountered.
-func (p *SectionPrinter) Print(a ...any) *TextPrinter {
-	Fprint(p.Writer, p.Sprint(a...))
-	tp := TextPrinter(p)
+func (p *SectionPrinter) Print(a ...any) *TextPrinter { _ = "STUB: not implemented"; return nil }
 
-	return &tp
-}
+func (p *SectionPrinter) Println(a ...any) *TextPrinter { _ = "STUB: not implemented"; return nil }
 
-// Println formats using the default formats for its operands and writes to standard output.
-// Spaces are always added between operands and a newline is appended.
-// It returns the number of bytes written and any write error encountered.
-func (p *SectionPrinter) Println(a ...any) *TextPrinter {
-	Fprint(p.Writer, p.Sprintln(a...))
-	tp := TextPrinter(p)
-
-	return &tp
-}
-
-// Printf formats according to a format specifier and writes to standard output.
-// It returns the number of bytes written and any write error encountered.
 func (p *SectionPrinter) Printf(format string, a ...any) *TextPrinter {
-	Fprint(p.Writer, p.Sprintf(format, a...))
-	tp := TextPrinter(p)
-
-	return &tp
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// Printfln formats according to a format specifier and writes to standard output.
-// Spaces are always added between operands and a newline is appended.
-// It returns the number of bytes written and any write error encountered.
 func (p *SectionPrinter) Printfln(format string, a ...any) *TextPrinter {
-	Fprint(p.Writer, p.Sprintfln(format, a...))
-	tp := TextPrinter(p)
-
-	return &tp
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// PrintOnError prints every error which is not nil.
-// If every error is nil, nothing will be printed.
-// This can be used for simple error checking.
-func (p *SectionPrinter) PrintOnError(a ...any) *TextPrinter {
-	printOnError(p, a...)
+func (p *SectionPrinter) PrintOnError(a ...any) *TextPrinter { _ = "STUB: not implemented"; return nil }
 
-	tp := TextPrinter(p)
-
-	return &tp
-}
-
-// PrintOnErrorf wraps every error which is not nil and prints it.
-// If every error is nil, nothing will be printed.
-// This can be used for simple error checking.
 func (p *SectionPrinter) PrintOnErrorf(format string, a ...any) *TextPrinter {
-	printOnErrorf(p, format, a...)
-
-	tp := TextPrinter(p)
-
-	return &tp
+	_ = "STUB: not implemented"
+	return nil
 }

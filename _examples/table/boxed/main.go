@@ -3,7 +3,7 @@ package main
 import "github.com/pterm/pterm"
 
 func main() {
-	// The first row becomes the header via WithHasHeader.
+
 	tableData := pterm.TableData{
 		{"Firstname", "Lastname", "Email", "Note"},
 		{"Paul", "Dean", "augue@velitAliquam.co.uk", ""},
@@ -12,6 +12,5 @@ func main() {
 		{"张", "小宝", "zhang@example.com", ""},
 	}
 
-	// WithBoxed draws a box around the whole table.
 	pterm.DefaultTable.WithHasHeader().WithBoxed().WithData(tableData).Render()
 }

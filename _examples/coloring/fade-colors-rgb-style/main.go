@@ -1,14 +1,9 @@
 package main
 
 import (
-	"strings"
-
 	"github.com/pterm/pterm"
 )
 
-// Demonstrates RGBStyle: fading the foreground and background independently,
-// plus adding options like Bold or Italic on top of an RGB gradient.
-// RGB colors need a TrueColor terminal to show up as smooth gradients.
 func main() {
 	white := pterm.NewRGB(255, 255, 255)
 	grey := pterm.NewRGB(128, 128, 128)
@@ -26,37 +21,12 @@ func main() {
 	printStyledString(str3, white, green, red, black)
 }
 
-// printFadedString fades the foreground from fgStart to fgEnd and the
-// background from bgStart to bgEnd across the string, one character at a time.
 func printFadedString(str string, fgStart, fgEnd, bgStart, bgEnd pterm.RGB) {
-	strs := strings.Split(str, "")
-	var result string
-	for i := 0; i < len(str); i++ {
-		style := pterm.NewRGBStyle(fgStart.Fade(0, float32(len(str)), float32(i), fgEnd), bgStart.Fade(0, float32(len(str)), float32(i), bgEnd))
-		result += style.Sprint(strs[i])
-	}
-	pterm.Println(result)
+	_ = "STUB: not implemented"
+	return
 }
 
-// printStyledString does the same fade, but additionally renders the words
-// "Bold" and "Italic" in their respective style when they appear in the text.
 func printStyledString(str string, fgStart, fgEnd, bgStart, bgEnd pterm.RGB) {
-	strs := strings.Split(str, "")
-	var result string
-	boldStr := strings.Split("Bold", "")
-	italicStr := strings.Split("Italic", "")
-	bold, italic := 0, 0
-	for i := 0; i < len(str); i++ {
-		style := pterm.NewRGBStyle(fgStart.Fade(0, float32(len(str)), float32(i), fgEnd), bgStart.Fade(0, float32(len(str)), float32(i), bgEnd))
-		// While inside the word "Bold" or "Italic", add the matching option.
-		if bold < len(boldStr) && i+len(boldStr)-bold <= len(strs) && strings.Join(strs[i:i+len(boldStr)-bold], "") == strings.Join(boldStr[bold:], "") {
-			style = style.AddOptions(pterm.Bold)
-			bold++
-		} else if italic < len(italicStr) && i+len(italicStr)-italic < len(strs) && strings.Join(strs[i:i+len(italicStr)-italic], "") == strings.Join(italicStr[italic:], "") {
-			style = style.AddOptions(pterm.Italic)
-			italic++
-		}
-		result += style.Sprint(strs[i])
-	}
-	pterm.Println(result)
+	_ = "STUB: not implemented"
+	return
 }

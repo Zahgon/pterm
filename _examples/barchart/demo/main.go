@@ -5,8 +5,7 @@ import (
 )
 
 func main() {
-	// One deliberately longer label shows how the horizontal chart
-	// aligns all bars to the widest label.
+
 	bars := []pterm.Bar{
 		{Label: "Go", Value: 5},
 		{Label: "Rust", Value: 3},
@@ -17,6 +16,5 @@ func main() {
 
 	pterm.DefaultBarChart.WithBars(bars).Render()
 
-	// The same data rendered horizontally.
 	pterm.DefaultBarChart.WithHorizontal().WithBars(bars).Render()
 }

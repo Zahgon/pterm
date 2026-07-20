@@ -20,7 +20,6 @@ func main() {
 		},
 	}
 
-	// WithTreeStyle colors the branch lines, WithTextStyle the node text.
 	pterm.DefaultTree.
 		WithRoot(tree).
 		WithTreeStyle(pterm.NewStyle(pterm.FgLightBlue)).

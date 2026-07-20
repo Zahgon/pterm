@@ -21,8 +21,6 @@ func main() {
 	pterm.Info.Println("The following table has rgb (not supported by every terminal), axis data and a legend.")
 	pterm.Println()
 
-	// The RGB range defines the gradient stops: the lowest value gets the
-	// first color, the highest the last, and everything in between is faded.
 	rgbRange := []pterm.RGB{
 		pterm.NewRGB(0, 0, 255),
 		pterm.NewRGB(255, 0, 0),

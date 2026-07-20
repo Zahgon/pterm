@@ -1,8 +1,6 @@
 package pterm
 
 var (
-	// ThemeDefault is the default theme used by PTerm.
-	// If this variable is overwritten, the new value is used as default theme.
 	ThemeDefault = Theme{
 		DefaultText:             Style{FgDefault, BgDefault},
 		PrimaryStyle:            Style{FgLightCyan},
@@ -69,9 +67,6 @@ var (
 	}
 )
 
-// Theme for PTerm.
-// Theme contains every Style used in PTerm. You can create own themes for your application or use one
-// of the existing themes.
 type Theme struct {
 	DefaultText             Style
 	PrimaryStyle            Style
@@ -92,8 +87,7 @@ type Theme struct {
 	ScopeStyle              Style
 	ProgressbarBarStyle     Style
 	ProgressbarTitleStyle   Style
-	// ProgressbarFillerStyle styles the unfilled track of the Progressbar
-	// (the BarFiller characters).
+
 	ProgressbarFillerStyle Style
 	HeaderTextStyle        Style
 	HeaderBackgroundStyle  Style
@@ -116,12 +110,11 @@ type Theme struct {
 	DebugPrefixStyle       Style
 	BoxStyle               Style
 	BoxTextStyle           Style
-	// BoxTitleStyle styles the title of a BoxPrinter.
+
 	BoxTitleStyle Style
 	BarLabelStyle Style
 	BarStyle      Style
-	// LoggerTraceStyle till LoggerPrintStyle style the level prefix of the
-	// Logger, one field per LogLevel.
+
 	LoggerTraceStyle Style
 	LoggerDebugStyle Style
 	LoggerInfoStyle  Style
@@ -129,13 +122,11 @@ type Theme struct {
 	LoggerErrorStyle Style
 	LoggerFatalStyle Style
 	LoggerPrintStyle Style
-	// LoggerFatalKeyStyle styles the argument keys of fatal logs, whose level
-	// style (background) would be too heavy to repeat on every key.
+
 	LoggerFatalKeyStyle  Style
 	LoggerTimestampStyle Style
 	LoggerCallerStyle    Style
-	// HeatmapTextColor, HeatmapColors, HeatmapTextRGB and HeatmapRGBRange are
-	// the default cell colors of the HeatmapPrinter.
+
 	HeatmapTextColor Color
 	HeatmapColors    []Color
 	HeatmapTextRGB   RGB
@@ -143,158 +134,102 @@ type Theme struct {
 	Checkmark        Checkmark
 }
 
-// WithPrimaryStyle returns a new theme with overridden value.
-func (t Theme) WithPrimaryStyle(style Style) Theme {
-	t.PrimaryStyle = style
-	return t
-}
+func (t Theme) WithPrimaryStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }
 
-// WithSecondaryStyle returns a new theme with overridden value.
-func (t Theme) WithSecondaryStyle(style Style) Theme {
-	t.SecondaryStyle = style
-	return t
-}
+func (t Theme) WithSecondaryStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }
 
-// WithHighlightStyle returns a new theme with overridden value.
-func (t Theme) WithHighlightStyle(style Style) Theme {
-	t.HighlightStyle = style
-	return t
-}
+func (t Theme) WithHighlightStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }
 
-// WithInfoMessageStyle returns a new theme with overridden value.
 func (t Theme) WithInfoMessageStyle(style Style) Theme {
-	t.InfoMessageStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithInfoPrefixStyle returns a new theme with overridden value.
 func (t Theme) WithInfoPrefixStyle(style Style) Theme {
-	t.InfoPrefixStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithSuccessMessageStyle returns a new theme with overridden value.
 func (t Theme) WithSuccessMessageStyle(style Style) Theme {
-	t.SuccessMessageStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithSuccessPrefixStyle returns a new theme with overridden value.
 func (t Theme) WithSuccessPrefixStyle(style Style) Theme {
-	t.SuccessPrefixStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithWarningMessageStyle returns a new theme with overridden value.
 func (t Theme) WithWarningMessageStyle(style Style) Theme {
-	t.WarningMessageStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithWarningPrefixStyle returns a new theme with overridden value.
 func (t Theme) WithWarningPrefixStyle(style Style) Theme {
-	t.WarningPrefixStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithErrorMessageStyle returns a new theme with overridden value.
 func (t Theme) WithErrorMessageStyle(style Style) Theme {
-	t.ErrorMessageStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithErrorPrefixStyle returns a new theme with overridden value.
 func (t Theme) WithErrorPrefixStyle(style Style) Theme {
-	t.ErrorPrefixStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithFatalMessageStyle returns a new theme with overridden value.
 func (t Theme) WithFatalMessageStyle(style Style) Theme {
-	t.FatalMessageStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithFatalPrefixStyle returns a new theme with overridden value.
 func (t Theme) WithFatalPrefixStyle(style Style) Theme {
-	t.FatalPrefixStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithDescriptionMessageStyle returns a new theme with overridden value.
 func (t Theme) WithDescriptionMessageStyle(style Style) Theme {
-	t.DescriptionMessageStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithDescriptionPrefixStyle returns a new theme with overridden value.
 func (t Theme) WithDescriptionPrefixStyle(style Style) Theme {
-	t.DescriptionPrefixStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithBulletListTextStyle returns a new theme with overridden value.
 func (t Theme) WithBulletListTextStyle(style Style) Theme {
-	t.BulletListTextStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithBulletListBulletStyle returns a new theme with overridden value.
 func (t Theme) WithBulletListBulletStyle(style Style) Theme {
-	t.BulletListBulletStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithLetterStyle returns a new theme with overridden value.
-func (t Theme) WithLetterStyle(style Style) Theme {
-	t.LetterStyle = style
-	return t
-}
+func (t Theme) WithLetterStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }
 
-// WithDebugMessageStyle returns a new theme with overridden value.
 func (t Theme) WithDebugMessageStyle(style Style) Theme {
-	t.DebugMessageStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithDebugPrefixStyle returns a new theme with overridden value.
 func (t Theme) WithDebugPrefixStyle(style Style) Theme {
-	t.DebugPrefixStyle = style
-	return t
+	_ = "STUB: not implemented"
+	return *new(Theme)
 }
 
-// WithTreeStyle returns a new theme with overridden value.
-func (t Theme) WithTreeStyle(style Style) Theme {
-	t.TreeStyle = style
-	return t
-}
+func (t Theme) WithTreeStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }
 
-// WithTreeTextStyle returns a new theme with overridden value.
-func (t Theme) WithTreeTextStyle(style Style) Theme {
-	t.TreeTextStyle = style
-	return t
-}
+func (t Theme) WithTreeTextStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }
 
-// WithBoxStyle returns a new theme with overridden value.
-func (t Theme) WithBoxStyle(style Style) Theme {
-	t.BoxStyle = style
-	return t
-}
+func (t Theme) WithBoxStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }
 
-// WithBoxTextStyle returns a new theme with overridden value.
-func (t Theme) WithBoxTextStyle(style Style) Theme {
-	t.BoxTextStyle = style
-	return t
-}
+func (t Theme) WithBoxTextStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }
 
-// WithBarLabelStyle returns a new theme with overridden value.
-func (t Theme) WithBarLabelStyle(style Style) Theme {
-	t.BarLabelStyle = style
-	return t
-}
+func (t Theme) WithBarLabelStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }
 
-// WithBarStyle returns a new theme with overridden value.
-func (t Theme) WithBarStyle(style Style) Theme {
-	t.BarStyle = style
-	return t
-}
+func (t Theme) WithBarStyle(style Style) Theme { _ = "STUB: not implemented"; return *new(Theme) }

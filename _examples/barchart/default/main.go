@@ -15,6 +15,5 @@ func main() {
 		{Label: "I", Value: 10},
 	}
 
-	// By default the chart is drawn vertically, with each label under its bar.
 	pterm.DefaultBarChart.WithBars(bars).Render()
 }

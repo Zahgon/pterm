@@ -3,8 +3,7 @@ package main
 import "github.com/pterm/pterm"
 
 func main() {
-	// DisableOutput silences all PTerm printers globally until EnableOutput
-	// is called. Iterations 5-9 below produce no output at all.
+
 	for i := 0; i < 15; i++ {
 		switch i {
 		case 5:

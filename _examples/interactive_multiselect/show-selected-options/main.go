@@ -12,8 +12,6 @@ func main() {
 		options = append(options, fmt.Sprintf("Option %d", i))
 	}
 
-	// WithShowSelectedOptions lists the current selection above the prompt,
-	// which is handy when the chosen options are scrolled out of view.
 	selectedOptions, _ := pterm.DefaultInteractiveMultiselect.
 		WithOptions(options).
 		WithShowSelectedOptions(true).

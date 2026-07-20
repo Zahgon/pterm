@@ -21,7 +21,5 @@ func main() {
 	pterm.Info.Println("The following table has rgb (not supported by every terminal), axis data and a legend.")
 	pterm.Println()
 
-	// WithGrid(false) drops the separators between cells, so the colors form
-	// one continuous surface.
 	pterm.DefaultHeatmap.WithData(data).WithBoxed(false).WithAxisData(axisData).WithEnableRGB().WithLegend().WithGrid(false).Render()
 }

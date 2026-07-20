@@ -5,8 +5,7 @@ import (
 )
 
 func main() {
-	// Every item can override the bullet symbol and style the bullet and
-	// text independently. Level controls the indentation depth.
+
 	bulletListItems := []pterm.BulletListItem{
 		{
 			Level:       0,

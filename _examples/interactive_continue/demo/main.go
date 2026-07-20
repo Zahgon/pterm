@@ -5,9 +5,7 @@ import (
 )
 
 func main() {
-	// The continue prompt offers "yes", "no", "all" and "cancel" by default.
-	// Each option is chosen by typing its first letter; pressing enter picks
-	// the default answer (the first option, unless changed).
+
 	result, _ := pterm.DefaultInteractiveContinue.Show()
 
 	pterm.Println()

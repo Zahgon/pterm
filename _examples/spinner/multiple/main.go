@@ -7,8 +7,7 @@ import (
 )
 
 func main() {
-	// A MultiPrinter lets several spinners run at the same time. Each spinner
-	// writes to its own writer obtained from the multi printer.
+
 	multi := pterm.DefaultMultiPrinter
 
 	spinner1, _ := pterm.DefaultSpinner.WithWriter(multi.NewWriter()).Start("Spinner 1")
@@ -17,7 +16,6 @@ func main() {
 
 	multi.Start()
 
-	// Each spinner can resolve on its own while the others keep spinning.
 	time.Sleep(time.Millisecond * 1000)
 	spinner1.Success("Spinner 1 is done!")
 

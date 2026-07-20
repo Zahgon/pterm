@@ -21,8 +21,6 @@ func main() {
 	pterm.Info.Println("The following table has rgb (not supported by every terminal), axis data and a custom legend.")
 	pterm.Println()
 
-	// WithLegendLabel changes the legend title, and WithLegendOnlyColoredCells
-	// hides the numeric values in the legend, leaving just the color swatches.
 	pterm.DefaultHeatmap.
 		WithData(data).
 		WithBoxed(false).

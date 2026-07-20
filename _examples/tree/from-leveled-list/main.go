@@ -6,8 +6,7 @@ import (
 )
 
 func main() {
-	// A LeveledList is a flat alternative to nesting TreeNodes by hand: each
-	// entry states its own depth.
+
 	leveledList := pterm.LeveledList{
 		{Level: 0, Text: "C:"},
 		{Level: 1, Text: "Users"},
@@ -33,8 +32,6 @@ func main() {
 		{Level: 2, Text: "PTerm"},
 	}
 
-	// TreeFromLeveledList converts the list into a TreeNode; the returned
-	// root just needs a name.
 	root := putils.TreeFromLeveledList(leveledList)
 	root.Text = "Computer"
 

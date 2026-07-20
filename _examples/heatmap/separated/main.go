@@ -16,7 +16,5 @@ func main() {
 		YAxis: []string{"1", "2", "3", "4", "5"},
 	}
 
-	// Without the surrounding box and legend, only the grid separators remain
-	// between the cells.
 	pterm.DefaultHeatmap.WithData(data).WithBoxed(false).WithAxisData(headerData).WithLegend(false).Render()
 }

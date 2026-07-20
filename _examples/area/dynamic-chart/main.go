@@ -7,8 +7,7 @@ import (
 )
 
 func main() {
-	// A live bar chart: render the chart to a string each tick and let the
-	// area redraw it in place. Fullscreen gives the area the whole terminal.
+
 	area, _ := pterm.DefaultArea.WithFullscreen().WithCenter().Start()
 	defer area.Stop()
 
@@ -20,13 +19,4 @@ func main() {
 	}
 }
 
-// dynamicBars returns the chart data for the given tick. B and D grow over
-// time, A and C stay constant.
-func dynamicBars(i int) pterm.Bars {
-	return pterm.Bars{
-		{Label: "A", Value: 10},
-		{Label: "B", Value: 20 * i},
-		{Label: "C", Value: 30},
-		{Label: "D", Value: 40 + i},
-	}
-}
+func dynamicBars(i int) pterm.Bars { _ = "STUB: not implemented"; return *new(pterm.Bars) }

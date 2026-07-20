@@ -2,9 +2,7 @@ package main
 
 import (
 	"flag"
-	"fmt"
 	"reflect"
-	"strconv"
 	"strings"
 	"time"
 
@@ -87,7 +85,7 @@ func main() {
 		pterm.Println()
 		area, _ := pterm.DefaultArea.WithCenter().Start()
 		for i := 0; i < 10; i++ {
-			// Render the current time as big text and swap it into the area in place.
+
 			str, _ := pterm.DefaultBigText.WithLetters(putils.LettersFromString(time.Now().Format("15:04:05"))).Srender()
 			area.Update(str)
 			time.Sleep(second)
@@ -112,7 +110,7 @@ func main() {
 	})
 
 	showcase("TrueColor Support", 7, func() {
-		// Fade blends every character from the start color to the end color over the string.
+
 		from := pterm.NewRGB(0, 255, 255)
 		to := pterm.NewRGB(255, 0, 255)
 
@@ -178,7 +176,6 @@ func main() {
 		pterm.Info.Println("You can change the color theme of PTerm easily to fit your needs!\nThis is the default one:")
 		time.Sleep(second / 2)
 
-		// Print every style of the default theme, each rendered in its own style.
 		v := reflect.ValueOf(pterm.ThemeDefault)
 		typeOfS := v.Type()
 
@@ -207,55 +204,10 @@ func main() {
 	})
 }
 
-func setup() {
-	flag.Parse()
-	if *speedup {
-		second = time.Millisecond * 200
-	}
-}
+func setup() { _ = "STUB: not implemented"; return }
 
-func introScreen() {
-	ptermLogo, _ := pterm.DefaultBigText.WithLetters(
-		putils.LettersFromStringWithStyle("P", pterm.NewStyle(pterm.FgLightCyan)),
-		putils.LettersFromStringWithStyle("Term", pterm.NewStyle(pterm.FgLightMagenta))).
-		Srender()
+func introScreen() { _ = "STUB: not implemented"; return }
 
-	pterm.DefaultCenter.Print(ptermLogo)
+func clear() { _ = "STUB: not implemented"; return }
 
-	section.Println("PTDP - PTerm Demo Program")
-
-	fmt.Println()
-
-	pterm.Info.Println("This animation was generated with the latest version of PTerm!" +
-		"\nPTerm works on nearly every terminal and operating system." +
-		"\nIt's super easy to use!" +
-		"\nIf you want, you can customize everything :)" +
-		"\nYou can see the code of this demo in the " + pterm.LightMagenta("./_examples/demo") + " directory." +
-		"\n" +
-		"\nThis demo was updated at: " + pterm.Green(time.Now().Format("02 Jan 2006 - 15:04:05 MST")))
-	pterm.Println()
-	introSpinner, _ := pterm.DefaultSpinner.WithShowTimer(false).WithRemoveWhenDone(true).Start("Waiting for 15 seconds...")
-	time.Sleep(second)
-	for i := 14; i > 0; i-- {
-		if i > 1 {
-			introSpinner.UpdateText("Waiting for " + strconv.Itoa(i) + " seconds...")
-		} else {
-			introSpinner.UpdateText("Waiting for " + strconv.Itoa(i) + " second...")
-		}
-		time.Sleep(second)
-	}
-	introSpinner.Stop()
-}
-
-func clear() {
-	print("\033[H\033[2J")
-}
-
-func showcase(title string, seconds int, content func()) {
-	section.Println(title)
-	pterm.Println()
-	time.Sleep(second / 2)
-	content()
-	time.Sleep(second * time.Duration(seconds))
-	print("\033[H\033[2J")
-}
+func showcase(title string, seconds int, content func()) { _ = "STUB: not implemented"; return }

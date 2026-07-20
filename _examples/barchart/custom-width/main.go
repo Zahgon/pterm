@@ -15,7 +15,5 @@ func main() {
 		{Label: "I", Value: 10},
 	}
 
-	// In a horizontal chart, WithWidth limits how far the bars extend
-	// to the right; the values are scaled to fit into 5 columns.
 	pterm.DefaultBarChart.WithBars(barData).WithHorizontal().WithWidth(5).Render()
 }

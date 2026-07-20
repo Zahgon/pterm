@@ -5,19 +5,11 @@ import (
 )
 
 func main() {
-	// The confirm prompt accepts "y" and "n" as shortcuts. Pressing enter
-	// answers with the default value, which is "no" unless changed with
-	// WithDefaultValue.
+
 	result, _ := pterm.DefaultInteractiveConfirm.Show()
 
 	pterm.Println()
 	pterm.Info.Printfln("You answered: %s", boolToText(result))
 }
 
-// boolToText renders the answer as a colored "Yes" or "No".
-func boolToText(b bool) string {
-	if b {
-		return pterm.Green("Yes")
-	}
-	return pterm.Red("No")
-}
+func boolToText(b bool) string { _ = "STUB: not implemented"; return "" }

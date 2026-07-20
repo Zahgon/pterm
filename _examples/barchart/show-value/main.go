@@ -15,6 +15,5 @@ func main() {
 		{Label: "I", Value: 10},
 	}
 
-	// WithShowValue prints each bar's numeric value above the bar.
 	pterm.DefaultBarChart.WithBars(bars).WithShowValue().Render()
 }

@@ -5,9 +5,7 @@ import (
 )
 
 func main() {
-	// With only negative values there is no positive side to draw, so the
-	// bars still use the full chart area. The longer label shows how the
-	// horizontal chart aligns bars to the widest label.
+
 	negativeBars := pterm.Bars{
 		{Label: "Q1", Value: -5},
 		{Label: "Q2", Value: -3},
@@ -18,6 +16,5 @@ func main() {
 
 	_ = pterm.DefaultBarChart.WithBars(negativeBars).WithShowValue().Render()
 
-	// The same data rendered horizontally.
 	_ = pterm.DefaultBarChart.WithHorizontal().WithBars(negativeBars).WithShowValue().Render()
 }

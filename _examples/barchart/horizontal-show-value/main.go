@@ -15,6 +15,5 @@ func main() {
 		{Label: "I", Value: 10},
 	}
 
-	// WithShowValue prints each bar's numeric value at the end of the bar.
 	pterm.DefaultBarChart.WithBars(barData).WithHorizontal().WithShowValue().Render()
 }

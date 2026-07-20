@@ -12,14 +12,10 @@ func main() {
 		options = append(options, fmt.Sprintf("Option %d", i))
 	}
 
-	// A few extra options that are easy to find with the fuzzy search filter.
 	for i := 0; i < 5; i++ {
 		options = append(options, fmt.Sprintf("You can use fuzzy searching (%d)", i))
 	}
 
-	// The select prompt scrolls through long lists and supports fuzzy
-	// filtering: just start typing to narrow down the options. Enter picks
-	// the highlighted option.
 	selectedOption, _ := pterm.DefaultInteractiveSelect.WithOptions(options).Show()
 
 	pterm.Info.Printfln("Selected option: %s", pterm.Green(selectedOption))

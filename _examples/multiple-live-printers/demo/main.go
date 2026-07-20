@@ -7,8 +7,7 @@ import (
 )
 
 func main() {
-	// The multi printer renders several live printers at once. Each live
-	// printer gets its own line via multi.NewWriter().
+
 	multi := pterm.DefaultMultiPrinter
 
 	spinner1, _ := pterm.DefaultSpinner.WithWriter(multi.NewWriter()).Start("Spinner 1")
@@ -20,11 +19,8 @@ func main() {
 	pb4, _ := pterm.DefaultProgressbar.WithTotal(100).WithWriter(multi.NewWriter()).Start("Progressbar 4")
 	pb5, _ := pterm.DefaultProgressbar.WithTotal(100).WithWriter(multi.NewWriter()).Start("Progressbar 5")
 
-	// Nothing is rendered until the multi printer itself is started.
 	multi.Start()
 
-	// Advance the printers at different rates to show that they update
-	// independently.
 	for i := 1; i <= 100; i++ {
 		pb1.Increment()
 

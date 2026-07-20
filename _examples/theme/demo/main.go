@@ -12,9 +12,6 @@ func main() {
 
 	pterm.Println()
 
-	// The theme fields are plain pterm.Style values, so we can walk them with
-	// reflection and print every style the theme defines without listing each
-	// field by hand. Overriding one is as simple as assigning a new Style.
 	v := reflect.ValueOf(pterm.ThemeDefault)
 	typeOfS := v.Type()
 
@@ -22,8 +19,7 @@ func main() {
 		for i := 0; i < v.NumField(); i++ {
 			field, ok := v.Field(i).Interface().(pterm.Style)
 			if ok {
-				// Print each field name in its own style, so you can see
-				// exactly how it looks.
+
 				field.Println(typeOfS.Field(i).Name)
 			}
 

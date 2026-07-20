@@ -7,8 +7,6 @@ func main() {
 		"but the text is split at the spaces. This is useful for continuous text of all kinds. You can manually change the line width if you want to." +
 		"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam"
 
-	// The paragraph printer wraps at word boundaries. WithMaxWidth caps the
-	// line width instead of using the full terminal width.
 	pterm.DefaultParagraph.WithMaxWidth(60).Println(longText)
 
 	pterm.Println()
@@ -16,7 +14,5 @@ func main() {
 	longTextWithoutParagraph := "This text is written with the default Println() function. No intelligent splitting here." +
 		"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam"
 
-	// For comparison: plain Println lets the terminal break lines wherever
-	// they happen to overflow, even in the middle of a word.
 	pterm.Println(longTextWithoutParagraph)
 }

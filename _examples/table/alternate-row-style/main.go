@@ -3,8 +3,7 @@ package main
 import "github.com/pterm/pterm"
 
 func main() {
-	// WithAlternateRowStyle applies this style to every second data row,
-	// which makes wide tables easier to scan.
+
 	alternateStyle := pterm.NewStyle(pterm.BgDarkGray)
 
 	tableData := pterm.TableData{

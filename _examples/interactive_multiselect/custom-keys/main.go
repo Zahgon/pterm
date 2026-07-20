@@ -14,9 +14,6 @@ func main() {
 		options = append(options, fmt.Sprintf("Option %d", i))
 	}
 
-	// By default, enter toggles an option and tab confirms the selection.
-	// Both keys can be rebound, here to space for toggling and enter for
-	// confirming. The filter is disabled so typing is not needed.
 	printer := pterm.DefaultInteractiveMultiselect.
 		WithOptions(options).
 		WithFilter(false).

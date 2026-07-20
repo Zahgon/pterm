@@ -6,7 +6,7 @@ import (
 )
 
 func main() {
-	// Level controls the indentation depth of each item.
+
 	bulletListItems := []pterm.BulletListItem{
 		{Level: 0, Text: "Level 0"},
 		{Level: 1, Text: "Level 1"},
@@ -15,8 +15,6 @@ func main() {
 
 	pterm.DefaultBulletList.WithItems(bulletListItems).Render()
 
-	// Alternatively, build a list from an indented string. The second
-	// argument is the indent unit; one leading space equals one level here.
 	text := `0
  1
   2

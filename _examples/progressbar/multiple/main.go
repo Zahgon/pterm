@@ -7,8 +7,7 @@ import (
 )
 
 func main() {
-	// A MultiPrinter renders several live printers at once. Each progressbar
-	// writes to its own writer obtained from the multi printer.
+
 	multi := pterm.DefaultMultiPrinter
 
 	pb1, _ := pterm.DefaultProgressbar.WithTotal(100).WithWriter(multi.NewWriter()).Start("Progressbar 1")
@@ -19,7 +18,6 @@ func main() {
 
 	multi.Start()
 
-	// Advance the bars at different speeds so they visibly run independently.
 	for i := 1; i <= 100; i++ {
 		pb1.Increment()
 

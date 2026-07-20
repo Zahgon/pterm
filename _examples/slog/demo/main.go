@@ -7,16 +7,12 @@ import (
 )
 
 func main() {
-	// PTerm's logger can act as a handler for the standard library's slog
-	// package, so existing slog code gets styled output for free.
+
 	handler := pterm.NewSlogHandler(&pterm.DefaultLogger)
 	logger := slog.New(handler)
 
-	// The PTerm logger decides which levels are shown. Its default level is
-	// Info, so this debug message is dropped.
 	logger.Debug("This is a debug message that won't show")
 
-	// Lowering the level on the PTerm logger takes effect immediately.
 	pterm.DefaultLogger.Level = pterm.LogLevelDebug
 
 	logger.Debug("This is a debug message", "changedLevel", true)

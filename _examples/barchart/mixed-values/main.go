@@ -5,8 +5,7 @@ import (
 )
 
 func main() {
-	// Quarterly results with both gains and losses. The longer label
-	// shows how the horizontal chart aligns bars to the widest label.
+
 	bars := []pterm.Bar{
 		{Label: "Q1", Value: 2},
 		{Label: "Q2", Value: -3},
@@ -19,6 +18,5 @@ func main() {
 
 	pterm.DefaultBarChart.WithBars(bars).WithShowValue().Render()
 
-	// The same data rendered horizontally.
 	pterm.DefaultBarChart.WithHorizontal().WithBars(bars).WithShowValue().Render()
 }

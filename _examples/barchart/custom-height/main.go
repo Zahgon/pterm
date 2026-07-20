@@ -15,6 +15,5 @@ func main() {
 		{Label: "I", Value: 10},
 	}
 
-	// WithHeight caps the chart at 5 rows; the bar values are scaled to fit.
 	pterm.DefaultBarChart.WithBars(bars).WithHeight(5).Render()
 }

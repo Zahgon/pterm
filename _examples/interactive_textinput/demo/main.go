@@ -5,7 +5,7 @@ import (
 )
 
 func main() {
-	// The text input is single-line by default; enter submits the input.
+
 	result, _ := pterm.DefaultInteractiveTextInput.Show()
 
 	pterm.Println()

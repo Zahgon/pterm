@@ -5,7 +5,7 @@ import (
 )
 
 func main() {
-	// In multi-line mode, enter inserts a new line and tab submits the input.
+
 	textInput := pterm.DefaultInteractiveTextInput.WithMultiLine()
 
 	result, _ := textInput.Show()

@@ -7,8 +7,7 @@ import (
 )
 
 func main() {
-	// A spinner can resolve as Info, Success, Warning or Fail. The spinner
-	// line is replaced by the matching prefix printer output.
+
 	spinnerInfo, _ := pterm.DefaultSpinner.Start("Some informational action...")
 	time.Sleep(time.Second * 2)
 	spinnerInfo.Info()
@@ -25,8 +24,6 @@ func main() {
 	time.Sleep(time.Second * 2)
 	spinnerFail.Fail()
 
-	// The resolve printers are plain PrefixPrinters, so they can be swapped
-	// out. Here Info resolves with a custom "NOCHG" prefix instead.
 	spinnerNochange, _ := pterm.DefaultSpinner.Start("Checking something important... (will result in no change)")
 	spinnerNochange.InfoPrinter = &pterm.PrefixPrinter{
 		MessageStyle: &pterm.Style{pterm.FgLightBlue},
@@ -39,7 +36,6 @@ func main() {
 	time.Sleep(time.Second * 2)
 	spinnerNochange.Info("No changes were required")
 
-	// The text can be updated while the spinner keeps running.
 	spinnerLiveText, _ := pterm.DefaultSpinner.Start("Doing a lot of stuff...")
 	time.Sleep(time.Second)
 	spinnerLiveText.UpdateText("It's really much")

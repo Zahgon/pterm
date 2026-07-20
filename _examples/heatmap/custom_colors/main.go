@@ -21,9 +21,6 @@ func main() {
 	pterm.Info.Println("The following table has no rgb (supported by every terminal), axis data and a legend.")
 	pterm.Println()
 
-	// WithColors replaces the default palette with custom ANSI background
-	// colors, mapped from the lowest to the highest value. Unlike RGB mode,
-	// this works in every terminal.
 	pterm.DefaultHeatmap.
 		WithData(data).
 		WithBoxed(false).

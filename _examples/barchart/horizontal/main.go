@@ -15,7 +15,5 @@ func main() {
 		{Label: "I", Value: 10},
 	}
 
-	// WithHorizontal draws one bar per line, left to right, with the
-	// label in front of each bar.
 	pterm.DefaultBarChart.WithBars(bars).WithHorizontal().Render()
 }

@@ -7,9 +7,7 @@ import (
 )
 
 func main() {
-	// Every visual part of the progressbar can be swapped out. Here the bar
-	// gets a retro ASCII look; clearing BarPartialCharacters disables the
-	// smooth block-glyph edge, which would clash with plain "#".
+
 	p, _ := pterm.DefaultProgressbar.
 		WithTotal(50).
 		WithTitle("Installing").
