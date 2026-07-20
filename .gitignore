@@ -31,3 +31,6 @@ vendor/
 !/_examples/**/options.tape
 /_examples/**/.pterm-vhs-example
 /_examples/**/.pterm-vhs-run
+
+.aider*
+logs/
